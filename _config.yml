@@ -1,0 +1,18 @@
+title: Amalin Breton — Data Scientist
+description: >-
+  Public health and data science professional turning healthcare data into
+  clear insights — healthcare analytics, epidemiology, predictive analytics,
+  and AI in healthcare.
+url: "https://ameebeez.github.io"
+baseurl: ""
+
+theme: jekyll-theme-midnight
+
+plugins:
+  - jekyll-seo-tag
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor

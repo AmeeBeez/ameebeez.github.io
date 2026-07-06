@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title | default: site.title }}</title>
+  <meta name="description" content="{{ site.description | strip_newlines }}">
+  <link rel="icon" type="image/png" href="{{ page.logo_path | relative_url }}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;700;900&family=Outfit:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+</head>
+<body>
+
+  <nav class="site-nav" data-testid="site-nav">
+    <a class="brand" href="#top" data-testid="nav-brand">
+      <img src="{{ page.logo_path | relative_url }}" alt="{{ page.creative_brand }} logo">
+      <span>{{ page.creative_brand }}</span>
+    </a>
+    <div class="nav-links">
+      <a href="#about" data-testid="nav-about">What I do</a>
+      <a href="#focus" data-testid="nav-focus">What I build</a>
+      <a href="#work" data-testid="nav-work">Selected work</a>
+      <a href="#principles" data-testid="nav-principles">Principles</a>
+      <a class="nav-cta" href="{{ page.github_url }}" target="_blank" rel="noopener" data-testid="nav-github">GitHub ↗</a>
+    </div>
+  </nav>
+
+  <main id="top">
+
+    <section class="hero" data-testid="hero-section">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <img class="hero-bee" src="{{ page.logo_path | relative_url }}" alt="" aria-hidden="true">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow" data-testid="hero-eyebrow">{{ page.eyebrow }}</p>
+          <h1 data-testid="hero-headline">{{ page.headline }}</h1>
+          <p class="intro" data-testid="hero-intro">{{ page.intro }}</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="{{ page.github_url }}" target="_blank" rel="noopener" data-testid="github-cta-button">View my GitHub</a>
+            {% for link in page.media_links %}
+            <a class="btn btn-ghost" href="{{ link.url }}" target="_blank" rel="noopener" data-testid="media-link-{{ link.label | downcase }}">{{ link.label }} ↗</a>
+            {% endfor %}
+          </div>
+          <div class="hero-brand-note">
+            <span class="brand-mark">{{ page.creative_brand }}</span>
+            <p>{{ page.creative_brand_pitch }}</p>
+          </div>
+        </div>
+        <div class="hero-portrait" data-testid="hero-portrait">
+          <div class="portrait-frame">
+            <img src="{{ page.profile_photo | relative_url }}" alt="Portrait of Amalin Breton">
+          </div>
+          <div class="portrait-caption">
+            <strong>Amalin Breton</strong>
+            <span>Data Scientist · AI Data Science Intern</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="story" id="about" data-testid="story-section">
+      <p class="section-eyebrow">01 — What I do</p>
+      <div class="story-blocks">
+        {% for block in page.story_sections %}
+        <article class="story-block">
+          <span class="story-index">{{ forloop.index | prepend: '0' }}</span>
+          <div class="story-content">
+            <h2>{{ block.title }}</h2>
+            <p>{{ block.body }}</p>
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="focus" id="focus" data-testid="focus-section">
+      <p class="section-eyebrow">02 — What I build</p>
+      <h2 class="section-title">Focus areas</h2>
+      <div class="focus-grid">
+        {% for area in page.focus_areas %}
+        <article class="focus-card" data-testid="focus-card-{{ forloop.index }}">
+          <h3>{{ area.title }}</h3>
+          <p>{{ area.description }}</p>
+        </article>
+        {% endfor %}
+      </div>
+    </section>
+
+    <section class="work" id="work" data-testid="work-section">
+      <p class="section-eyebrow">03 — Selected work</p>
+      <h2 class="section-title">Published research</h2>
+      {% for item in page.selected_work %}
+      <article class="work-card" data-testid="work-card-{{ forloop.index }}">
+        <div class="work-copy">
+          <h3>{{ item.title }}</h3>
+          <p>{{ item.description }}</p>
+          <div class="tags">
+            {% for tag in item.tags %}<span class="tag">{{ tag }}</span>{% endfor %}
+          </div>
+        </div>
+      </article>
+      {% endfor %}
+    </section>
+
+    <section class="principles" id="principles" data-testid="principles-section">
+      <p class="section-eyebrow">04 — Principles</p>
+      <h2 class="section-title">How I work</h2>
+      <ol class="principles-list">
+        {% for p in page.principles %}
+        <li>{{ p }}</li>
+        {% endfor %}
+      </ol>
+    </section>
+
+    <section class="topics" id="topics" data-testid="topics-section">
+      <p class="section-eyebrow">05 — Topics</p>
+      <div class="topics-cloud">
+        {% for topic in page.site_topics %}<span class="tag">#{{ topic }}</span>{% endfor %}
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" data-testid="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="{{ page.logo_path | relative_url }}" alt="">
+        <span>© {{ site.time | date: '%Y' }} Amalin Breton</span>
+      </div>
+      <div class="footer-links">
+        {% for link in page.media_links %}
+        <a href="{{ link.url }}" target="_blank" rel="noopener" data-testid="footer-link-{{ link.label | downcase }}">{{ link.label }}</a>
+        {% endfor %}
+        <a href="{{ page.repo_url }}" target="_blank" rel="noopener" data-testid="footer-repo-link">Site source</a>
+      </div>
+    </div>
+  </footer>
+
+</body>
+</html>
